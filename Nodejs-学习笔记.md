@@ -1,6 +1,7 @@
 ## 1.	导入导出模块
 module.exports才是真正的接口，exports只不过是它的一个辅助工具。 最终返回给调用的是module.exports而不是exports。如果你想你的模块是一个特定的类型就用module.exports。如果你想的模块是一个典型的“实例化对象”就用exports。
 ## 2.	Nodejs核心模块
+```javascript
 http：htttp.createServer():返回一个新的Web服务器对象;
 	http.listen():在指定主机名和端口上建立连接;
 	http.ServerRequest():将请求信息传递给request处理事件；
@@ -15,18 +16,23 @@ querystring:提供了一些处理查询字符串的工具
 url:parse():接受一个URL字符串，返回转化后的对象；
 fs:fs.readFile():异步读取文件内容;
 	fs.writeFile():异步写到数据文件中。
-## 3.	使用HTTP模块创建一个简单的服务器
-`var http = require('http');`
-`http.createServer(function(req,res){`
-  `res.writeHead(200,{'Content-Type':'text/html'});`
-  `res.end('<h1>pengchen</h1>');`
-`}).listen('3000','127.0.0.1');`
 
+```
+## 3.	使用HTTP模块创建一个简单的服务器
+```javascript
+var http = require('http');
+http.createServer(function(req,res){
+  res.writeHead(200,{'Content-Type':'text/html'});
+  res.end('<h1>pengchen</h1>');
+}).listen('3000','127.0.0.1');
+```
 ## 4.	Express.js开发小型服务器
+```javascript
 var app = require('express')();
 app.get('/',function(req,res){
   res.send('test');
 }).listen('3000');
+```
 ## 5.	Express.js路由
 启动脚本index.js的app.get方法，用于指定不同的访问路径所对应的回调函数，这叫做“路由”（routing）。相应的，还有app.post、app.put、app.del（delete是JavaScript保留字，所以改叫del）方法。
 ## 6.	Express.js路由的Router
@@ -38,8 +44,10 @@ use方法为router对象指定中间件，即在数据正式发给用户之前�
 中间件（middleware）就是处理HTTP请求的函数。它最大的特点就是，一个中间件处理完，再传递给下一个中间件。use是express注册中间件的方法，它返回一个函数。
 all方法表示，所有请求都必须通过该中间件，参数中的“*”表示对所有路径有效。
 set方法用于指定变量的值。
+```javascript
 app.set("views", __dirname + "/views");
 app.set("view engine", "jade");
+```
 上面代码使用set方法，为系统变量“views”和“view engine”指定值。
 ## 8.	Nodejs中的response对象
 response.redirect方法允许网址的重定向
@@ -50,8 +58,10 @@ response.render方法用于渲染网页模板
 nodejs中通过express-session来操作和使用session。使用req.session。
 通过cookie-parser来操作cookie。在req对象中使用req.cookies
 ## 10.	MongoDB的ORM类库Mongoose使用
-使用mongoose.connect('mongodb://localhost/myblog');来连接数据库。
-使用mongoose.Schema建立原型，再通过mongoose.model(name,schema)建立模型。
-Model.create(data,callback)创建新文档，find()查找，update()更新。
+使用`mongoose.connect('mongodb://localhost/myblog');`来连接数据库。
+使用mongoose.Schema建立原型，再通过`mongoose.model(name,schema)`建立模型。
+`Model.create(data,callback)`创建新文档，find()查找，update()更新。
 ## 11.	使用multer实现文件上传。
+```javascript
 app.use(multer({  dest: '../public/images/'}));
+```
