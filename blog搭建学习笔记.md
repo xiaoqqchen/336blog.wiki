@@ -1,6 +1,6 @@
 ## 1.	导入导出模块
 module.exports才是真正的接口，exports只不过是它的一个辅助工具。 最终返回给调用的是module.exports而不是exports。如果你想你的模块是一个特定的类型就用module.exports。如果你想的模块是一个典型的“实例化对象”就用exports。
-## 2.	Nodejs核心模块
+## 2.	Node.js核心模块
 ```javascript
 http：htttp.createServer():返回一个新的Web服务器对象;
 	http.listen():在指定主机名和端口上建立连接;
