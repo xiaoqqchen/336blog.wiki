@@ -53,9 +53,9 @@ app.set("view engine", "jade");
 上面代码使用set方法，为系统变量“views”和“view engine”指定值。
 
 ## 8.	Nodejs中的response对象
-* response.redirect方法允许网址的重定向
-* response.sendFile方法用于发送文件
-* response.render方法用于渲染网页模板
+* `response.redirect()`方法允许网址的重定向
+* `response.sendFile()`方法用于发送文件
+* `response.render()`方法用于渲染网页模板
 
 ## 9.	Node.js中Session和Cookie的使用
 * 为了解决Http无状态的缺陷，从而引入和Session和Cookie。当浏览器访问服务器并发送第一次请求时，服务器端会创建一个session对象，生成一个类似于key,value的键值对，然后将key(cookie)返回到浏览器(客户)端，浏览器下次再访问时，携带key(cookie)，找到对应的session(value)。客户的信息都保存在session中。
