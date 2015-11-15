@@ -42,25 +42,30 @@ use方法为router对象指定中间件，即在数据正式发给用户之前�
 设置路由：app.use(‘/***’,router);
 ## 7.	Express.js中间件
 中间件（middleware）就是处理HTTP请求的函数。它最大的特点就是，一个中间件处理完，再传递给下一个中间件。use是express注册中间件的方法，它返回一个函数。
+
 all方法表示，所有请求都必须通过该中间件，参数中的“*”表示对所有路径有效。
+
 set方法用于指定变量的值。
 ```javascript
 app.set("views", __dirname + "/views");
 app.set("view engine", "jade");
 ```
 上面代码使用set方法，为系统变量“views”和“view engine”指定值。
+
 ## 8.	Nodejs中的response对象
-response.redirect方法允许网址的重定向
-response.sendFile方法用于发送文件
-response.render方法用于渲染网页模板
+* response.redirect方法允许网址的重定向
+* response.sendFile方法用于发送文件
+* response.render方法用于渲染网页模板
+
 ## 9.	Node.js中Session和Cookie的使用
-为了解决Http无状态的缺陷，从而引入和Session和Cookie。当浏览器访问服务器并发送第一次请求时，服务器端会创建一个session对象，生成一个类似于key,value的键值对，然后将key(cookie)返回到浏览器(客户)端，浏览器下次再访问时，携带key(cookie)，找到对应的session(value)。客户的信息都保存在session中。
-nodejs中通过express-session来操作和使用session。使用req.session。
-通过cookie-parser来操作cookie。在req对象中使用req.cookies
+* 为了解决Http无状态的缺陷，从而引入和Session和Cookie。当浏览器访问服务器并发送第一次请求时，服务器端会创建一个session对象，生成一个类似于key,value的键值对，然后将key(cookie)返回到浏览器(客户)端，浏览器下次再访问时，携带key(cookie)，找到对应的session(value)。客户的信息都保存在session中。
+* nodejs中通过express-session来操作和使用session。使用req.session。
+* 通过cookie-parser来操作cookie。在req对象中使用req.cookies
 ## 10.	MongoDB的ORM类库Mongoose使用
-使用`mongoose.connect('mongodb://localhost/myblog');`来连接数据库。
-使用mongoose.Schema建立原型，再通过`mongoose.model(name,schema)`建立模型。
-`Model.create(data,callback)`创建新文档，find()查找，update()更新。
+* 使用`mongoose.connect('mongodb://localhost/myblog');`来连接数据库。
+* 使用mongoose.Schema建立原型，再通过`mongoose.model(name,schema)`建立模型。
+* `Model.create(data,callback)`创建新文档，find()查找，update()更新。
+
 ## 11.	使用multer实现文件上传。
 ```javascript
 app.use(multer({  dest: '../public/images/'}));
