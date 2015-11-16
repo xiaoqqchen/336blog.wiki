@@ -83,7 +83,7 @@ app.use(multer({  dest: '../public/images/'}));
     script(type="text/javascript",src="/javascripts/jquery.cookie.js")
     script(type="text/javascript",src="/javascripts/chat.js")
 ```
-* 使用绝对布局搭建好聊天页面，主要分为三块：聊天记录、输出窗口和在线用户列表
+* 使用绝对布局搭建好聊天页面，主要分为三块：聊天记录、输入窗口和在线用户列表
 ```jade
     #content
         #content_show
