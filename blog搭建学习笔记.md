@@ -70,3 +70,83 @@ app.set("view engine", "jade");
 ```javascript
 app.use(multer({  dest: '../public/images/'}));
 ```
+
+## 12.  使用Socket.io实现多人聊天
+* 首先引入`socket.io`组件，绑定并且监听server
+```javascript
+    var io = require('socket.io').listen(server);
+```
+* 在Client(html)中引入socket.io.js和jQuery等相关脚本
+```javascript
+    script(type="text/javascript",src="/socket.io/socket.io.js")
+    script(type="text/javascript",src="/javascripts/jquery-2.0.3.min.js")
+    script(type="text/javascript",src="/javascripts/jquery.cookie.js")
+    script(type="text/javascript",src="/javascripts/chat.js")
+```
+* 使用绝对布局搭建好聊天页面，主要分为三块：聊天记录、输出窗口和在线用户列表
+```jade
+    #content
+        #content_show
+            #contents
+        #content_saying
+            #input_content(contenteditable='true')
+                div='请输入...'
+            #say='发送'
+    #user_online
+        #usersbar
+            #user_label='在线用户'
+            #user_list
+                ul(id='list')
+```
+* 前后端监听三种事件：online、offline和chat
+```javascript
+io.sockets.on('connection', function (socket) {
+  socket.on('online', function (data) {
+    socket.name = data.user;
+    if (!users[data.user]) {
+      users[data.user] = data.user;
+    }
+    io.sockets.emit('online', {users: users, user: data.user});
+  });
+
+  socket.on('disconnect', function (data) {
+    if (users[socket.name]) {
+      delete users[socket.name];
+      socket.broadcast.emit('offline', {users: users, user: socket.name});
+    }
+  });
+
+  socket.on('chat', function (data) {
+    io.sockets.emit('chat', data);
+  });
+});
+```
+```javascript
+ socket.emit('online',{user:from});
+    socket.on('online',function(data){
+        var message = $('<div>');
+        var start = $('<div>');
+        message.css('color','#f00').text("("+ $.getNow()+"): "+data.user+"进入了聊天室");
+        $('#contents').append(start).append(message).append('<br/>');
+        start[0].scrollIntoView();
+        flushUsers(data.users);
+    });
+
+    socket.on('offline',function(data){
+        var message = $('<div>');
+        var start = $('<div>');
+        message.css('color','#f00').text("("+ $.getNow()+"): "+data.user+"下线了");
+        $('#contents').append(start).append(message).append('<br/>');
+        start[0].scrollIntoView();
+        flushUsers(data.users);
+    });
+
+    socket.on('chat',function(data){
+        var message = $('<div>');
+        var start = $('<div>');
+        message.html(data.user+"("+ $.getNow()+")说: "+data.msg);
+        contents.append(start).append(message).append('<br/>');
+        //使页面滚动到'start'处
+        start[0].scrollIntoView();
+    });
+```
