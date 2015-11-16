@@ -98,9 +98,9 @@ app.use(multer({  dest: '../public/images/'}));
             #user_list
                 ul(id='list')
 ```
-* 前后端监听三种事件：online、offline和chat
+* 监听前后端三种事件：online、offline和chat
 
-node.js:
+Server:
 ```javascript
 io.sockets.on('connection', function (socket) {
   socket.on('online', function (data) {
