@@ -154,10 +154,13 @@ client:
     });
 ```
 * 实现桌面通知
-`Notification.requestPermission();`判断是否有通知权限
+
+判断是否有通知权限
+`Notification.requestPermission();`
+
 当页面隐藏的时候，实现消息的桌面通知
 ```javascript
-        if(Notification.permission==='granted' && document.hidden && data.user!==from){
-            var notification = new Notification(data.user,{body:data.msg});
-        }
+if(Notification.permission==='granted' && document.hidden && data.user!==from){
+    var notification = new Notification(data.user,{body:data.msg});
+}
 ```
