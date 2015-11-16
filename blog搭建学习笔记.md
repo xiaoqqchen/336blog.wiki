@@ -100,7 +100,7 @@ app.use(multer({  dest: '../public/images/'}));
 ```
 * 监听前后端三种事件：online、offline和chat
 
-Server:
+server:
 ```javascript
 io.sockets.on('connection', function (socket) {
   socket.on('online', function (data) {
